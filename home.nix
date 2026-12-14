@@ -29,9 +29,6 @@
 
     sessionVariables = {
       LESS = "-SFXR --mouse";
-
-      OPENCODE_ENABLE_TELEMETRY = "1";
-      OPENCODE_OTLP_ENDPOINT = "http://localhost:4317";
     };
   };
 
@@ -70,7 +67,6 @@
       enable = true;
       shellAliases = {
         "ls" = "ls --color=auto";
-        "oc" = "nono run --profile nolabs-ai/opencode --allow-cwd -- opencode";
       };
       bashrcExtra = ''
         . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
@@ -84,33 +80,6 @@
 
     starship = {
       enable = true;
-    };
-
-    opencode = {
-      enable = true;
-      settings = {
-        plugin = [ "@devtheops/opencode-plugin-otel" ];
-        provider = {
-          "llama.cpp" = {
-            npm = "@ai-sdk/openai-compatible";
-            name = "llama.cpp";
-            options = {
-              baseURL = "http://localhost:8080/v1";
-            };
-            models = {
-              "qwen3.8-27b" = {
-                name = "qwen3.8-27b";
-              };
-              "qwen3.8-27b-swift" = {
-                name = "qwen3.8-27b-swift";
-              };
-              "qwen3.8-27b-abliterated" = {
-                name = "qwen3.8-27b-abliterated";
-              };
-            };
-          };
-        };
-      };
     };
 
     pi-coding-agent = {
