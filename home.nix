@@ -113,6 +113,68 @@
       };
     };
 
+    pi-coding-agent = {
+      enable = true;
+
+      # Pi needs to be able to write to `settings.json`, so we keep it mutable.
+      # `home-manager switch` re-applies the default settings.
+      mutableSettings = true;
+
+      models = {
+        providers.radiance = {
+          baseUrl = "http://localhost:8000/v1";
+          api = "openai-completions";
+          apiKey = "unused";
+
+          models = [
+            {
+              id = "qwen4-35b-a3b";
+              name = "qwen4-35b-a3b (radiance)";
+              reasoning = true;
+              thinkingLevelMap = {
+                "off" = "off";
+                "minimal" = null;
+                "low" = "low";
+                "medium" = null;
+                "high" = "high";
+                "xhigh" = "xhigh";
+              };
+              input = [
+                "text"
+                "image"
+              ];
+              contextWindow = 200000;
+              maxTokens = 32768;
+            }
+            {
+              id = "qwen3.8-27b";
+              name = "qwen3.8-27b (radiance)";
+              reasoning = true;
+              thinkingLevelMap = {
+                "none" = "none";
+                "minimal" = null;
+                "low" = "low";
+                "medium" = "medium";
+                "high" = null;
+                "xhigh" = "xhigh";
+              };
+              input = [
+                "text"
+                "image"
+              ];
+              contextWindow = 200000;
+              maxTokens = 32768;
+            }
+          ];
+        };
+      };
+
+      settings = {
+        defaultProvider = "radiance";
+        defaultModel = "qwen4-35b-a3b";
+      };
+    };
+
     ghostty = {
       enable = true;
       package = config.lib.nixGL.wrap pkgs.ghostty;
