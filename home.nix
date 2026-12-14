@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   nixgl,
   helix-fork,
@@ -33,6 +34,12 @@
   };
 
   home.file.".tigrc".source = ./resources/tigrc;
+
+  home.activation = {
+    piPostSwitch = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ${config.home.profileDirectory}/bin/pi update --extensions
+    '';
+  };
 
   programs = {
     fzf = {
@@ -89,6 +96,12 @@
       # `home-manager switch` re-applies the default settings.
       mutableSettings = true;
 
+      # Pi needs git and Node.js to install extensions.
+      extraPackages = with pkgs; [
+        nodejs
+        git
+      ];
+
       models = {
         providers.radiance = {
           baseUrl = "http://localhost:8000/v1";
@@ -141,6 +154,7 @@
       settings = {
         defaultProvider = "radiance";
         defaultModel = "qwen4-35b-a3b";
+        packages = [ "npm:@demigodmode/pi-web-agent@1.18.1" ];
       };
     };
 
